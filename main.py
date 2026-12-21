@@ -21,7 +21,31 @@ Carrier: perfumer's alcohol 40.00 g (total 50.00 g)
 Safety: never apply undiluted oils to skin. Patch test: 1 spray on inner elbow, wait 24-48 hours; stop and wash off if redness, itching or burning. External use only; avoid eyes, broken skin, children and pets."""
 
 
+REQUIRED_NOTES = (
+    "almond",
+    "coffee",
+    "tuberose",
+    "jasmine sambac",
+    "tonka bean",
+    "cacao",
+    "vanilla",
+)
+
+
+def validate(entry):
+    """Fail hard if the recipe breaks the bounty text rules."""
+    if not 1 <= len(entry) <= 1000:
+        raise ValueError(
+            f"entry must be 1-1000 characters, got {len(entry)}"
+        )
+    lowered = entry.lower()
+    missing = [note for note in REQUIRED_NOTES if note not in lowered]
+    if missing:
+        raise ValueError(f"entry is missing required notes: {missing}")
+
+
 def main():
+    validate(ENTRY)
     path = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     folder = os.path.dirname(os.path.abspath(path))
     os.makedirs(folder, exist_ok=True)
